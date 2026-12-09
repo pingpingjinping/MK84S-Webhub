@@ -1,0 +1,17 @@
+v1.3 offline validation (Linux; no physical HID transfer):
+- test_api.py: HTTP Host/token/origin protections, profile migration,
+  draft-only writes, profile save/load, stale revision, confirmation,
+  34-request mock transfer, separate layer checksums, failure lock/recovery.
+  All 8 media codes accepted for both layers and automatic writes; all
+  17 locked slots rejected in Layer 1 but editable in Layer 0; all retired
+  codes rejected in either layer for draft/apply/profile save.
+  Prior state migration backs up exact original, removes forbidden entries,
+  clears invalid last-write record, disables auto, does not transfer.
+  Locked Layer 1 slots retain zero/default bytes.
+- test_ui.py: optional Chromium via Playwright and injected HTML/CSS/JS
+  with fetch relay to local HTTP API (direct browser navigation restricted
+  in environment). Covers 84-key layout, debounce, profile operations,
+  reconnect, layer switching, 17 disabled Fn slots, 8 media buttons,
+  automatic media apply, switching from locked Layer 0 source to Layer 1.
+- Windows system tray and v1.3 actual device transfers not tested here.
+Run python test_api.py; optional test_ui.py requires Playwright and Chromium.
