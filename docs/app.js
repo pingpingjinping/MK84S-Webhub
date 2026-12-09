@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id); let backend;
 let state,layout,blocked,verified,targets,experimental_sources,experimental_targets,modifier_targets,native_actions,locked_layer1,selected=55,layer=0,busy=true,saveTimer=null,ready=false,connected=false,checking=false,armed=false,lastInArm=false,stale=false,profileChoice="";
-const API_VERSION='2.0.1';
+const API_VERSION='2.0.2';
 const startupControls=[...document.querySelectorAll('button,input,select')];
 startupControls.forEach(e=>e.disabled=true);
 const modbits=[...document.querySelectorAll('.mod')];
@@ -21,8 +21,23 @@ async function connectDevice(){
  try{
    await backend.connect();
    connected=backend.active();
-   status(connected?'WebHID 연결 완료 · 전체 덮어쓰기 동의 후 적용하세요.':'연결 해제 · 장치 설정 유지');
- }catch(e){connected=backend.active();status(e.message,true);}
+   if(!connected){status('연결 해제 · 장치 설정 유지');return;}
+   // Commit any pending draft without sending it. Only subsequent edits auto-apply.
+   await flush();
+   if(state.uncertain){status('연결 완료 · 이전 전송 상태 불명. 순정 기본값 복원 후 잠금을 해제하세요.',true);return;}
+   if(!state.auto)await mutate('settings',{auto:true});
+   connected=backend.active();
+   if(connected&&!stale&&!state.uncertain){
+     $('baseline').checked=true;
+     armed=true;lastInArm=false;
+     status('WebHID 연결 완료 · 자동 적용 ON · 다음 키 변경부터 전송합니다.');
+   }else{disarm();status('연결 상태가 변경되었습니다. 다시 연결하세요.',true);}
+ }catch(e){
+   connected=backend.active();disarm();
+   if(e.conflict)stale=true;
+   if(e.uncertain)state.uncertain=true;
+   status(e.message,true);
+ }
  finally{
    checking=false;busy=false;
    await probe();render();
@@ -45,7 +60,7 @@ function render(){if(!state)return;if(!enabled(selected)){selected=55;syncMods()
  $('auto').checked=state.auto;$('autoStatus').textContent=armed?'자동 적용 활성':state.auto?'대기 · 전체 덮어쓰기 동의 필요':'수동 적용';$('autoStatus').classList.toggle('armed',armed);
  for(const id of ['resetall','resetLayer','import','file','export','baseline','recover','auto','profileList','profileSave'])$(id).disabled=busy||stale;
  $('probe').disabled=busy||checking||stale;$('baseline').disabled=busy||stale||!connected||state.uncertain;
- $('baselineHint').textContent=stale?'다른 탭에서 변경됨 · 이 페이지를 새로고침하세요.':state.uncertain?'이전 전송 상태 불명 · 순정 기본값 복원 후 잠금 해제 필요':busy?'작업 처리 중…':!connected?'상단의 키보드 연결 버튼을 눌러 USB DEVICE를 선택하세요. 연결 완료 후 체크할 수 있습니다.':'연결 완료 · 두 레이어 전체 덮어쓰기에 동의하면 체크하세요.';
+ $('baselineHint').textContent=stale?'다른 탭에서 변경됨 · 이 페이지를 새로고침하세요.':state.uncertain?'이전 전송 상태 불명 · 순정 기본값 복원 후 잠금 해제 필요':busy?'작업 처리 중…':!connected?'상단의 키보드 연결 버튼을 눌러 USB DEVICE를 선택하세요. 연결하면 동의와 자동 적용이 활성화됩니다.':'연결 완료 · 자동 적용 및 전체 덮어쓰기 동의는 직접 해제할 수 있습니다.';
  $('profileLoad').disabled=$('profileDelete').disabled=busy||stale||!list.value;
  $('reset').disabled=busy||stale||!enabled(selected);$('restoreLast').disabled=busy||stale||!state.last;modbits.forEach(b=>b.disabled=busy||stale||!enabled(selected)||modifier_targets.includes((m[selected]||0)&255));$('apply').disabled=busy||stale||state.uncertain||!connected||!$('baseline').checked;
  $('legacyTrial').hidden=!state.fn_trial;if(state.fn_trial)$('auto').disabled=true;

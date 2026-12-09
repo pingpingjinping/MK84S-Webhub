@@ -50,7 +50,7 @@ const MK84SWeb = (() => {
       }
       return seq;
     }
-    return {profile,decode,build,metadata:{api_version:'2.0.1',layout,blocked:[],verified:[...slots],targets:[...targets],experimental_sources:[],experimental_targets:[],modifier_targets:[...plain],native_actions:native,locked_layer1:[...locked]}};
+    return {profile,decode,build,metadata:{api_version:'2.0.2',layout,blocked:[],verified:[...slots],targets:[...targets],experimental_sources:[],experimental_targets:[],modifier_targets:[...plain],native_actions:native,locked_layer1:[...locked]}};
   }
   async function transfer(d,seq,sleep=ms=>new Promise(r=>setTimeout(r,ms))){
     for(let i=0;i<seq.length;i++){
