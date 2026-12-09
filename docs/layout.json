@@ -1,0 +1,848 @@
+{
+  "model": "MK84S",
+  "source": "stock Keyboard87 layout",
+  "width": 800,
+  "height": 300,
+  "keys": [
+    {
+      "name": "esc",
+      "hid_code": 41,
+      "key_index": 1,
+      "light_index": 1,
+      "x": 83,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F1",
+      "hid_code": 58,
+      "key_index": 2,
+      "light_index": 2,
+      "x": 123,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F2",
+      "hid_code": 59,
+      "key_index": 3,
+      "light_index": 3,
+      "x": 163,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F3",
+      "hid_code": 60,
+      "key_index": 4,
+      "light_index": 4,
+      "x": 203,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F4",
+      "hid_code": 61,
+      "key_index": 5,
+      "light_index": 5,
+      "x": 243,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F5",
+      "hid_code": 62,
+      "key_index": 6,
+      "light_index": 6,
+      "x": 283,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F6",
+      "hid_code": 63,
+      "key_index": 7,
+      "light_index": 7,
+      "x": 323,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F7",
+      "hid_code": 64,
+      "key_index": 8,
+      "light_index": 8,
+      "x": 363,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F8",
+      "hid_code": 65,
+      "key_index": 9,
+      "light_index": 9,
+      "x": 403,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F9",
+      "hid_code": 66,
+      "key_index": 10,
+      "light_index": 10,
+      "x": 443,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F10",
+      "hid_code": 67,
+      "key_index": 11,
+      "light_index": 11,
+      "x": 483,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F11",
+      "hid_code": 68,
+      "key_index": 12,
+      "light_index": 12,
+      "x": 523,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F12",
+      "hid_code": 69,
+      "key_index": 13,
+      "light_index": 13,
+      "x": 563,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "print",
+      "hid_code": 70,
+      "key_index": 112,
+      "light_index": 112,
+      "x": 603,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "insert",
+      "hid_code": 73,
+      "key_index": 116,
+      "light_index": 116,
+      "x": 643,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "home",
+      "hid_code": 74,
+      "key_index": 117,
+      "light_index": 117,
+      "x": 683,
+      "y": 41,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "~",
+      "hid_code": 53,
+      "key_index": 19,
+      "light_index": 19,
+      "x": 83,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "1",
+      "hid_code": 30,
+      "key_index": 20,
+      "light_index": 20,
+      "x": 123,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "2",
+      "hid_code": 31,
+      "key_index": 21,
+      "light_index": 21,
+      "x": 163,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "3",
+      "hid_code": 32,
+      "key_index": 22,
+      "light_index": 22,
+      "x": 203,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "4",
+      "hid_code": 33,
+      "key_index": 23,
+      "light_index": 23,
+      "x": 243,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "5",
+      "hid_code": 34,
+      "key_index": 24,
+      "light_index": 24,
+      "x": 283,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "6",
+      "hid_code": 35,
+      "key_index": 25,
+      "light_index": 25,
+      "x": 323,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "7",
+      "hid_code": 36,
+      "key_index": 26,
+      "light_index": 26,
+      "x": 363,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "8",
+      "hid_code": 37,
+      "key_index": 27,
+      "light_index": 27,
+      "x": 403,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "9",
+      "hid_code": 38,
+      "key_index": 28,
+      "light_index": 28,
+      "x": 443,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "0",
+      "hid_code": 39,
+      "key_index": 29,
+      "light_index": 29,
+      "x": 483,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "-",
+      "hid_code": 45,
+      "key_index": 30,
+      "light_index": 30,
+      "x": 523,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "=",
+      "hid_code": 46,
+      "key_index": 31,
+      "light_index": 31,
+      "x": 563,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "backspace",
+      "hid_code": 42,
+      "key_index": 103,
+      "light_index": 103,
+      "x": 603,
+      "y": 82,
+      "w": 72,
+      "h": 30
+    },
+    {
+      "name": "del",
+      "hid_code": 76,
+      "key_index": 119,
+      "light_index": 119,
+      "x": 683,
+      "y": 82,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "tab",
+      "hid_code": 43,
+      "key_index": 37,
+      "light_index": 37,
+      "x": 83,
+      "y": 121,
+      "w": 50,
+      "h": 30
+    },
+    {
+      "name": "Q",
+      "hid_code": 20,
+      "key_index": 38,
+      "light_index": 38,
+      "x": 142,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "W",
+      "hid_code": 26,
+      "key_index": 39,
+      "light_index": 39,
+      "x": 182,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "E",
+      "hid_code": 8,
+      "key_index": 40,
+      "light_index": 40,
+      "x": 222,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "R",
+      "hid_code": 21,
+      "key_index": 41,
+      "light_index": 41,
+      "x": 262,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "T",
+      "hid_code": 23,
+      "key_index": 42,
+      "light_index": 42,
+      "x": 302,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "Y",
+      "hid_code": 28,
+      "key_index": 43,
+      "light_index": 43,
+      "x": 342,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "U",
+      "hid_code": 24,
+      "key_index": 44,
+      "light_index": 44,
+      "x": 382,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "I",
+      "hid_code": 12,
+      "key_index": 45,
+      "light_index": 45,
+      "x": 422,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "O",
+      "hid_code": 18,
+      "key_index": 46,
+      "light_index": 46,
+      "x": 462,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "P",
+      "hid_code": 19,
+      "key_index": 47,
+      "light_index": 47,
+      "x": 502,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "[",
+      "hid_code": 47,
+      "key_index": 48,
+      "light_index": 48,
+      "x": 542,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "]",
+      "hid_code": 48,
+      "key_index": 49,
+      "light_index": 49,
+      "x": 582,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "\\|",
+      "hid_code": 49,
+      "key_index": 67,
+      "light_index": 67,
+      "x": 622,
+      "y": 121,
+      "w": 53,
+      "h": 30
+    },
+    {
+      "name": "page up",
+      "hid_code": 75,
+      "key_index": 118,
+      "light_index": 118,
+      "x": 683,
+      "y": 121,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "Caps",
+      "hid_code": 57,
+      "key_index": 55,
+      "light_index": 55,
+      "x": 83,
+      "y": 161,
+      "w": 60,
+      "h": 30
+    },
+    {
+      "name": "A",
+      "hid_code": 4,
+      "key_index": 56,
+      "light_index": 56,
+      "x": 152,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "S",
+      "hid_code": 22,
+      "key_index": 57,
+      "light_index": 57,
+      "x": 192,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "D",
+      "hid_code": 7,
+      "key_index": 58,
+      "light_index": 58,
+      "x": 232,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "F",
+      "hid_code": 9,
+      "key_index": 59,
+      "light_index": 59,
+      "x": 272,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "G",
+      "hid_code": 10,
+      "key_index": 60,
+      "light_index": 60,
+      "x": 312,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "H",
+      "hid_code": 11,
+      "key_index": 61,
+      "light_index": 61,
+      "x": 352,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "J",
+      "hid_code": 13,
+      "key_index": 62,
+      "light_index": 62,
+      "x": 392,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "K",
+      "hid_code": 14,
+      "key_index": 63,
+      "light_index": 63,
+      "x": 432,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "L",
+      "hid_code": 15,
+      "key_index": 64,
+      "light_index": 64,
+      "x": 472,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": ";",
+      "hid_code": 51,
+      "key_index": 65,
+      "light_index": 65,
+      "x": 512,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "'\"",
+      "hid_code": 52,
+      "key_index": 66,
+      "light_index": 66,
+      "x": 552,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "enter",
+      "hid_code": 40,
+      "key_index": 85,
+      "light_index": 85,
+      "x": 592,
+      "y": 161,
+      "w": 82,
+      "h": 30
+    },
+    {
+      "name": "page down",
+      "hid_code": 78,
+      "key_index": 121,
+      "light_index": 121,
+      "x": 683,
+      "y": 161,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "shift",
+      "hid_code": 225,
+      "key_index": 73,
+      "light_index": 73,
+      "x": 83,
+      "y": 201,
+      "w": 80,
+      "h": 30
+    },
+    {
+      "name": "Z",
+      "hid_code": 29,
+      "key_index": 74,
+      "light_index": 74,
+      "x": 172,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "X",
+      "hid_code": 27,
+      "key_index": 75,
+      "light_index": 75,
+      "x": 212,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "C",
+      "hid_code": 6,
+      "key_index": 76,
+      "light_index": 76,
+      "x": 252,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "V",
+      "hid_code": 25,
+      "key_index": 77,
+      "light_index": 77,
+      "x": 292,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "B",
+      "hid_code": 5,
+      "key_index": 78,
+      "light_index": 78,
+      "x": 332,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "N",
+      "hid_code": 17,
+      "key_index": 79,
+      "light_index": 79,
+      "x": 372,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "M",
+      "hid_code": 16,
+      "key_index": 80,
+      "light_index": 80,
+      "x": 412,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "<",
+      "hid_code": 54,
+      "key_index": 81,
+      "light_index": 81,
+      "x": 452,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": ">",
+      "hid_code": 55,
+      "key_index": 82,
+      "light_index": 82,
+      "x": 492,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "?",
+      "hid_code": 56,
+      "key_index": 83,
+      "light_index": 83,
+      "x": 532,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "shift",
+      "hid_code": 229,
+      "key_index": 84,
+      "light_index": 84,
+      "x": 572,
+      "y": 201,
+      "w": 62,
+      "h": 30
+    },
+    {
+      "name": "↑",
+      "hid_code": 82,
+      "key_index": 101,
+      "light_index": 101,
+      "x": 643,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "end",
+      "hid_code": 77,
+      "key_index": 120,
+      "light_index": 120,
+      "x": 683,
+      "y": 201,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "control",
+      "hid_code": 224,
+      "key_index": 91,
+      "light_index": 91,
+      "x": 83,
+      "y": 240,
+      "w": 40,
+      "h": 30
+    },
+    {
+      "name": "win",
+      "hid_code": 227,
+      "key_index": 92,
+      "light_index": 92,
+      "x": 134,
+      "y": 240,
+      "w": 40,
+      "h": 30
+    },
+    {
+      "name": "alt",
+      "hid_code": 226,
+      "key_index": 93,
+      "light_index": 93,
+      "x": 183,
+      "y": 240,
+      "w": 40,
+      "h": 30
+    },
+    {
+      "name": "space",
+      "hid_code": 44,
+      "key_index": 94,
+      "light_index": 94,
+      "x": 232,
+      "y": 240,
+      "w": 240,
+      "h": 30
+    },
+    {
+      "name": "alt",
+      "hid_code": 230,
+      "key_index": 95,
+      "light_index": 95,
+      "x": 482,
+      "y": 240,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "fn",
+      "hid_code": 175,
+      "key_index": 96,
+      "light_index": 96,
+      "x": 523,
+      "y": 240,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "control",
+      "hid_code": 228,
+      "key_index": 98,
+      "light_index": 98,
+      "x": 563,
+      "y": 240,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "←",
+      "hid_code": 80,
+      "key_index": 99,
+      "light_index": 99,
+      "x": 603,
+      "y": 240,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "↓",
+      "hid_code": 81,
+      "key_index": 100,
+      "light_index": 100,
+      "x": 643,
+      "y": 240,
+      "w": 31,
+      "h": 30
+    },
+    {
+      "name": "→",
+      "hid_code": 79,
+      "key_index": 102,
+      "light_index": 102,
+      "x": 683,
+      "y": 240,
+      "w": 31,
+      "h": 30
+    }
+  ]
+}

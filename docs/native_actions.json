@@ -1,0 +1,202 @@
+[
+  {
+    "slot": 2,
+    "label": "화면 밝기 -",
+    "short": "화면 -",
+    "code": 207,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 3,
+    "label": "화면 밝기 +",
+    "short": "화면 +",
+    "code": 206,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 4,
+    "label": "작업 미리보기",
+    "short": "작업 보기",
+    "code": 240,
+    "group": "media",
+    "assignable": false
+  },
+  {
+    "slot": 5,
+    "label": "작업 관리자",
+    "short": "작업 관리",
+    "code": 158,
+    "group": "media",
+    "assignable": false
+  },
+  {
+    "slot": 6,
+    "label": "키보드 밝기 -",
+    "short": "조명 -",
+    "code": 213,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 7,
+    "label": "키보드 밝기 +",
+    "short": "조명 +",
+    "code": 212,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 8,
+    "label": "이전 곡",
+    "short": "이전 곡",
+    "code": 177,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 9,
+    "label": "재생 / 일시정지",
+    "short": "재생/정지",
+    "code": 179,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 10,
+    "label": "다음 곡",
+    "short": "다음 곡",
+    "code": 176,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 11,
+    "label": "음소거",
+    "short": "음소거",
+    "code": 181,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 12,
+    "label": "볼륨 -",
+    "short": "볼륨 -",
+    "code": 186,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 13,
+    "label": "볼륨 +",
+    "short": "볼륨 +",
+    "code": 185,
+    "group": "media",
+    "assignable": true
+  },
+  {
+    "slot": 20,
+    "label": "블루투스 1 / 길게: 페어링",
+    "short": "BT 1",
+    "code": 151,
+    "group": "device",
+    "assignable": false
+  },
+  {
+    "slot": 21,
+    "label": "블루투스 2 / 길게: 페어링",
+    "short": "BT 2",
+    "code": 152,
+    "group": "device",
+    "assignable": false
+  },
+  {
+    "slot": 22,
+    "label": "블루투스 3 / 길게: 페어링",
+    "short": "BT 3",
+    "code": 153,
+    "group": "device",
+    "assignable": false
+  },
+  {
+    "slot": 23,
+    "label": "2.4GHz 수신기 페어링 (길게)",
+    "short": "2.4G",
+    "code": 157,
+    "group": "device",
+    "assignable": false
+  },
+  {
+    "slot": 103,
+    "label": "백라이트 끄기",
+    "short": "조명 끄기",
+    "code": 242,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 101,
+    "label": "백라이트 밝기 +",
+    "short": "조명 +",
+    "code": 212,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 100,
+    "label": "백라이트 밝기 -",
+    "short": "조명 -",
+    "code": 213,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 99,
+    "label": "백라이트 속도 -",
+    "short": "속도 -",
+    "code": 215,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 102,
+    "label": "백라이트 속도 +",
+    "short": "속도 +",
+    "code": 214,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 116,
+    "label": "백라이트 모드 변경",
+    "short": "조명 모드",
+    "code": 211,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 120,
+    "label": "백라이트 방향 전환",
+    "short": "조명 방향",
+    "code": 216,
+    "group": "light",
+    "assignable": false
+  },
+  {
+    "slot": 92,
+    "label": "Windows 키 잠금",
+    "short": "Win 잠금",
+    "code": 209,
+    "group": "device",
+    "assignable": false
+  },
+  {
+    "slot": 39,
+    "label": "방향키 / WASD 전환",
+    "short": "WASD ↔",
+    "code": 247,
+    "group": "device",
+    "assignable": false
+  }
+]
