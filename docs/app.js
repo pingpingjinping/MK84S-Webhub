@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id); let backend;
 let state,layout,blocked,verified,targets,experimental_sources,experimental_targets,modifier_targets,native_actions,locked_layer1,selected=55,layer=0,busy=true,saveTimer=null,ready=false,connected=false,checking=false,armed=false,lastInArm=false,stale=false,profileChoice="";
-const API_VERSION='2.0';
+const API_VERSION='2.0.1';
 const startupControls=[...document.querySelectorAll('button,input,select')];
 startupControls.forEach(e=>e.disabled=true);
 const modbits=[...document.querySelectorAll('.mod')];
@@ -15,10 +15,18 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 function status(msg,error=false){$('status').textContent=msg;$('status').classList.toggle('error',error)}
 async function api(path,body){return backend.api(path,body)}
 async function connectDevice(){
- if(busy||checking||stale)return;checking=true;disarm();$('probe').disabled=true;
- try{await backend.connect();status(backend.active()?'WebHID 연결 완료 · 전체 덮어쓰기 동의 후 적용하세요.':'연결 해제 · 장치 설정 유지');}
- catch(e){status(e.message,true);}
- finally{checking=false;await probe();render();}
+ if(busy||checking||stale)return;
+ checking=true;busy=true;disarm();render();
+ status('WebHID 연결 처리 중…');
+ try{
+   await backend.connect();
+   connected=backend.active();
+   status(connected?'WebHID 연결 완료 · 전체 덮어쓰기 동의 후 적용하세요.':'연결 해제 · 장치 설정 유지');
+ }catch(e){connected=backend.active();status(e.message,true);}
+ finally{
+   checking=false;busy=false;
+   await probe();render();
+ }
 }
 const nativeAt=i=>native_actions.find(a=>a.slot===i), nativeCode=c=>native_actions.find(a=>a.code===c);
 function label(v){return [...[[1,'Ctrl'],[2,'Shift'],[4,'Alt'],[8,'Win']].filter(([b])=>(v>>8)&b).map(([,n])=>n),(nativeCode(v&255)?.label||name(byCode(v&255)))].join('+')}
@@ -37,6 +45,7 @@ function render(){if(!state)return;if(!enabled(selected)){selected=55;syncMods()
  $('auto').checked=state.auto;$('autoStatus').textContent=armed?'자동 적용 활성':state.auto?'대기 · 전체 덮어쓰기 동의 필요':'수동 적용';$('autoStatus').classList.toggle('armed',armed);
  for(const id of ['resetall','resetLayer','import','file','export','baseline','recover','auto','profileList','profileSave'])$(id).disabled=busy||stale;
  $('probe').disabled=busy||checking||stale;$('baseline').disabled=busy||stale||!connected||state.uncertain;
+ $('baselineHint').textContent=stale?'다른 탭에서 변경됨 · 이 페이지를 새로고침하세요.':state.uncertain?'이전 전송 상태 불명 · 순정 기본값 복원 후 잠금 해제 필요':busy?'작업 처리 중…':!connected?'상단의 키보드 연결 버튼을 눌러 USB DEVICE를 선택하세요. 연결 완료 후 체크할 수 있습니다.':'연결 완료 · 두 레이어 전체 덮어쓰기에 동의하면 체크하세요.';
  $('profileLoad').disabled=$('profileDelete').disabled=busy||stale||!list.value;
  $('reset').disabled=busy||stale||!enabled(selected);$('restoreLast').disabled=busy||stale||!state.last;modbits.forEach(b=>b.disabled=busy||stale||!enabled(selected)||modifier_targets.includes((m[selected]||0)&255));$('apply').disabled=busy||stale||state.uncertain||!connected||!$('baseline').checked;
  $('legacyTrial').hidden=!state.fn_trial;if(state.fn_trial)$('auto').disabled=true;
@@ -49,7 +58,7 @@ function changed(){render();clearTimeout(saveTimer);saveTimer=setTimeout(schedul
 async function saveDraft(){await mutate('draft',{profile:clone(draft())})}
 async function flush(){if(saveTimer!==null){clearTimeout(saveTimer);saveTimer=null;await saveDraft()}}
 async function exclusive(fn){if(busy||stale)return;busy=true;render();try{await fn()}catch(e){disarm();if(e.conflict){stale=true;status(e.message,true)}else{if(e.uncertain)state.uncertain=true;status(e.message,true)}}finally{busy=false;render()}}
-async function probe(){if(checking||busy||stale)return;checking=true;const wasConnected=connected;$('probe').disabled=true;try{const r=await api('probe');connected=r.device==='MK84S 연결됨';$('device').textContent=r.device;$('probe').textContent=connected?'연결 해제':'키보드 연결'}catch(e){connected=false;$('device').textContent='WebHID 연결 확인 실패'}finally{if(!connected&&$('baseline').checked){disarm();status('연결 끊김 · 자동 적용 해제. 재연결 후 다시 확인하세요.',true)}checking=false;if(wasConnected!==connected)render();else $('probe').disabled=busy||stale}}
+async function probe(){if(checking||busy||stale)return;checking=true;const wasConnected=connected;$('probe').disabled=true;try{const r=await api('probe');connected=r.device==='MK84S 연결됨';$('device').textContent=r.device;$('probe').textContent=connected?'연결 해제':'키보드 연결'}catch(e){connected=false;$('device').textContent='WebHID 연결 확인 실패';$('probe').textContent='키보드 연결'}finally{if(!connected&&$('baseline').checked){disarm();status('연결 끊김 · 자동 적용 해제. 재연결 후 다시 확인하세요.',true)}checking=false;if(wasConnected!==connected)render();else $('probe').disabled=busy||stale}}
 function arm(){lastInArm=false;if(!state.auto||!$('baseline').checked||!connected||state.uncertain||state.fn_trial)return;armed=confirm('자동 적용을 활성화할까요? 이후 키 변경 시 기본 및 Fn 레이어 전체가 전송됩니다. 순정 앱을 닫고 다른 키보드를 준비하세요.'+' Fn 이동 시 복원할 방법을 확보하세요.');if(!armed)$('baseline').checked=false}
 $('probe').onclick=connectDevice;$('baseline').onchange=()=>{armed=false;lastInArm=false;if($('baseline').checked)arm();render()};
 $('auto').onchange=()=>{const wanted=$('auto').checked;exclusive(async()=>{armed=false;lastInArm=false;await flush();await mutate('settings',{auto:wanted});if(wanted)arm();status(wanted?(armed?'자동 적용 활성 · 다음 변경부터 전송':'자동 적용 설정 저장 · 전체 덮어쓰기 동의 후 활성화'):'자동 적용 OFF')})};

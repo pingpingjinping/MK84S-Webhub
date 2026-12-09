@@ -50,7 +50,7 @@ const MK84SWeb = (() => {
       }
       return seq;
     }
-    return {profile,decode,build,metadata:{api_version:'2.0',layout,blocked:[],verified:[...slots],targets:[...targets],experimental_sources:[],experimental_targets:[],modifier_targets:[...plain],native_actions:native,locked_layer1:[...locked]}};
+    return {profile,decode,build,metadata:{api_version:'2.0.1',layout,blocked:[],verified:[...slots],targets:[...targets],experimental_sources:[],experimental_targets:[],modifier_targets:[...plain],native_actions:native,locked_layer1:[...locked]}};
   }
   async function transfer(d,seq,sleep=ms=>new Promise(r=>setTimeout(r,ms))){
     for(let i=0;i<seq.length;i++){
@@ -88,9 +88,19 @@ const MK84SWeb = (() => {
       if(transferring)throw Error('전송 중에는 연결을 변경할 수 없습니다.');
       if(!supported())throw Error('WebHID 및 Web Locks를 지원하는 HTTPS Chromium 브라우저가 필요합니다.');
       if(active()){await device.close();device=null;return false;}
-      const list=(await nav.hid.requestDevice({filters:[{vendorId:0x05ac,productId:0x024f}]})).filter(matches);
-      if(list.length!==1)throw Error('MK84S 설정용 HID를 한 개 선택하세요. 동일 VID/PID의 다른 장치는 분리하세요.');
-      const d=list[0];if(!d.opened)await d.open();device=d;return true;
+      // A user click is required. Reuse only an unambiguous existing grant.
+      let list=(await nav.hid.getDevices()).filter(matches);
+      if(list.length>1)throw Error('동일한 MK84S 설정용 장치가 여러 개입니다. 다른 장치를 분리하세요.');
+      if(list.length===0){
+        const chosen=await nav.hid.requestDevice({filters:[{vendorId:0x05ac,productId:0x024f}]});
+        if(chosen.length===0)throw Error('장치 선택이 취소되었습니다. 키보드 연결 버튼을 다시 누르세요.');
+        list=chosen.filter(matches);
+        if(list.length===0)list=(await nav.hid.getDevices()).filter(matches);
+      }
+      if(list.length!==1)throw Error('64바이트 설정용 HID를 찾지 못했습니다. 유선 WIN 모드 및 USB DEVICE를 확인하세요.');
+      const d=list[0];if(!d.opened)await d.open();
+      if(!d.opened)throw Error('HID 장치를 열지 못했습니다.');
+      device=d;return true;
     }
     function conflict(){const e=Error('다른 탭에서 설정이 변경되었습니다. 새로고침하세요.');e.conflict=true;return e;}
     async function api(path,b){
